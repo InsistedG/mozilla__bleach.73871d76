@@ -643,12 +643,12 @@ def match_entity(stream):
                 break
             possible_entity += c
 
-        if possible_entity and stream and stream[0] == ";":
+        if stream and possible_entity and stream[0] == ";":
             return possible_entity
         return None
 
     # Handle character entities
-    while stream and stream[0] not in end_characters:
+    while stream[0] not in end_characters and stream:
         c = stream.pop(0)
         possible_entity += c
         if not ENTITIES_TRIE.has_keys_with_prefix(possible_entity):
