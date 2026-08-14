@@ -390,10 +390,9 @@ class BleachSanitizerFilter(html5lib_shim.SanitizerFilter):
                 return self.allow_token(token)
 
             elif self.strip_disallowed_tags:
-                return None
-
-            else:
                 return self.disallowed_token(token)
+            else:
+                return None
 
         elif token_type == "Comment":
             if not self.strip_html_comments:
@@ -406,10 +405,9 @@ class BleachSanitizerFilter(html5lib_shim.SanitizerFilter):
                 return None
 
         elif token_type == "Characters":
-            return self.sanitize_characters(token)
-
-        else:
             return token
+        else:
+            return self.sanitize_characters(token)
 
     def sanitize_characters(self, token):
         """Handles Characters tokens
