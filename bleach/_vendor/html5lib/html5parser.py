@@ -1122,17 +1122,6 @@ def getPhases(debug):
                 self.tree.reconstructActiveFormattingElements()
             self.addFormattingElement(token)
 
-        def startTagButton(self, token):
-            if self.tree.elementInScope("button"):
-                self.parser.parseError("unexpected-start-tag-implies-end-tag",
-                                       {"startName": "button", "endName": "button"})
-                self.processEndTag(impliedTagToken("button"))
-                return token
-            else:
-                self.tree.reconstructActiveFormattingElements()
-                self.tree.insertElement(token)
-                self.parser.framesetOK = False
-
         def startTagAppletMarqueeObject(self, token):
             self.tree.reconstructActiveFormattingElements()
             self.tree.insertElement(token)
@@ -1160,14 +1149,6 @@ def getPhases(debug):
             self.tree.openElements.pop()
             token["selfClosingAcknowledged"] = True
             self.parser.framesetOK = False
-
-        def startTagInput(self, token):
-            framesetOK = self.parser.framesetOK
-            self.startTagVoidFormatting(token)
-            if ("type" in token["data"] and
-                    token["data"]["type"].translate(asciiUpper2Lower) == "hidden"):
-                # input type=hidden doesn't change framesetOK
-                self.parser.framesetOK = framesetOK
 
         def startTagParamSource(self, token):
             self.tree.insertElement(token)
@@ -1300,10 +1281,6 @@ def getPhases(debug):
             "tr", "noscript"
             """
             self.parser.parseError("unexpected-start-tag-ignored", {"name": token["name"]})
-
-        def startTagOther(self, token):
-            self.tree.reconstructActiveFormattingElements()
-            self.tree.insertElement(token)
 
         def endTagP(self, token):
             if not self.tree.elementInScope("p", variant="button"):
