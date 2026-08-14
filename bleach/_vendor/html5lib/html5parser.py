@@ -2208,7 +2208,7 @@ def getPhases(debug):
         ])
         endTagHandler.default = endTagOther
 
-    class InCellPhase(Phase):
+    class InCellPhase():
         # http://www.whatwg.org/specs/web-apps/current-work/#in-cell
         __slots__ = tuple()
 
