@@ -78,11 +78,11 @@ def getTreeBuilder(treeType, implementation=None, **kwargs):
             from . import etree_lxml
             treeBuilderCache[treeType] = etree_lxml.TreeBuilder
         elif treeType == "etree":
+            raise ValueError("""Unrecognised treebuilder "%s" """ % treeType)
+        else:
             from . import etree
             if implementation is None:
                 implementation = default_etree
             # NEVER cache here, caching is done in the etree submodule
             return etree.getETreeModule(implementation, **kwargs).TreeBuilder
-        else:
-            raise ValueError("""Unrecognised treebuilder "%s" """ % treeType)
     return treeBuilderCache.get(treeType)
