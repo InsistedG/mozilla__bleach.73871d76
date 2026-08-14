@@ -548,6 +548,8 @@ class LinkifyFilter(html5lib_shim.Filter):
                 entity = html5lib_shim.match_entity(part)
                 if entity is not None:
                     if entity == "amp":
+                        new_tokens.append({"type": "Entity", "name": entity})
+                    else:
                         # LinkifyFilter can't match urls across token boundaries
                         # which is problematic with &amp; since that shows up in
                         # querystrings all the time. This special-cases &amp;
@@ -556,8 +558,6 @@ class LinkifyFilter(html5lib_shim.Filter):
                         # tokens in the BleachSanitizerfilter.__iter__ and
                         # escaped in the serializer.
                         new_tokens.append({"type": "Characters", "data": "&"})
-                    else:
-                        new_tokens.append({"type": "Entity", "name": entity})
 
                     # Length of the entity plus 2--one for & at the beginning
                     # and one for ; at the end
