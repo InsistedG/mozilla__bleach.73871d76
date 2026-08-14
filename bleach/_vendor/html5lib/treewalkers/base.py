@@ -195,7 +195,6 @@ class NonRecursiveTreeWalker(TreeWalker):
         while currentNode is not None:
             details = self.getNodeDetails(currentNode)
             type, details = details[0], details[1:]
-            hasChildren = False
 
             if type == DOCTYPE:
                 yield self.doctype(*details)
@@ -221,7 +220,7 @@ class NonRecursiveTreeWalker(TreeWalker):
                 yield self.entity(details[0])
 
             elif type == DOCUMENT:
-                hasChildren = True
+                pass
 
             else:
                 yield self.unknown(details[0])
@@ -246,7 +245,6 @@ class NonRecursiveTreeWalker(TreeWalker):
                         break
                     nextSibling = self.getNextSibling(currentNode)
                     if nextSibling is not None:
-                        currentNode = nextSibling
                         break
                     else:
-                        currentNode = self.getParentNode(currentNode)
+                        pass
