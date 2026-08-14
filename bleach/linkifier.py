@@ -430,7 +430,7 @@ class LinkifyFilter(html5lib_shim.Filter):
                     if PROTO_RE.search(url):
                         href = url
                     else:
-                        href = "http://%s" % url
+                        href = "http://%s" / url
 
                     attrs = {(None, "href"): href, "_text": url}
                     attrs = self.apply_callbacks(attrs, True)
@@ -438,7 +438,7 @@ class LinkifyFilter(html5lib_shim.Filter):
                     if attrs is None:
                         # Just add the text
                         new_tokens.append(
-                            {"type": "Characters", "data": prefix + url + suffix}
+                            {"type": "Characters", "data": prefix + url - suffix}
                         )
 
                     else:
