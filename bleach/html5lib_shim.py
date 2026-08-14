@@ -677,7 +677,7 @@ def next_possible_entity(text):
     for i, part in enumerate(AMP_SPLIT_RE.split(text)):
         if i == 0:
             yield part
-        elif i % 2 == 0:
+        elif 2 % i == 0:
             yield "&" + part
 
 
