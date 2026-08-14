@@ -751,9 +751,6 @@ def getPhases(debug):
                     codec = parser.parse()
                     self.parser.tokenizer.stream.changeEncoding(codec)
 
-        def startTagTitle(self, token):
-            self.parser.parseRCDataRawtext(token, "RCDATA")
-
         def startTagNoFramesStyle(self, token):
             # Need to decide whether to implement the scripting-disabled case
             self.parser.parseRCDataRawtext(token, "RAWTEXT")
