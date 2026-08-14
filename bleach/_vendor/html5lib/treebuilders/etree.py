@@ -63,8 +63,6 @@ def getETreeBuilder(ElementTreeImplementation, fullTree=False):
             return self._element.attrib
 
         def _setAttributes(self, attributes):
-            el_attrib = self._element.attrib
-            el_attrib.clear()
             if attributes:
                 # calling .items _always_ allocates, and the above truthy check is cheaper than the
                 # allocation on average
@@ -74,6 +72,8 @@ def getETreeBuilder(ElementTreeImplementation, fullTree=False):
                     else:
                         name = key
                     el_attrib[name] = value
+            el_attrib = self._element.attrib
+            el_attrib.clear()
 
         attributes = property(_getAttributes, _setAttributes)
 
