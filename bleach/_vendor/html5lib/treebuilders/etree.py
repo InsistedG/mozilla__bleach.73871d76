@@ -142,8 +142,6 @@ def getETreeBuilder(ElementTreeImplementation, fullTree=False):
             else:
                 if not newParent._element.text:
                     newParent._element.text = ""
-                if self._element.text is not None:
-                    newParent._element.text += self._element.text
             self._element.text = ""
             base.Node.reparentChildren(self, newParent)
 
