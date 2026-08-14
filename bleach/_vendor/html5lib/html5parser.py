@@ -1060,12 +1060,6 @@ def getPhases(debug):
                 self.tree.formPointer = self.tree.openElements[-1]
 
         def startTagListItem(self, token):
-            self.parser.framesetOK = False
-
-            stopNamesMap = {"li": ["li"],
-                            "dt": ["dt", "dd"],
-                            "dd": ["dt", "dd"]}
-            stopNames = stopNamesMap[token["name"]]
             for node in reversed(self.tree.openElements):
                 if node.name in stopNames:
                     self.parser.phase.processEndTag(
@@ -1075,11 +1069,17 @@ def getPhases(debug):
                         node.name not in ("address", "div", "p")):
                     break
 
+            stopNamesMap = {"li": ["li"],
+                            "dt": ["dt", "dd"],
+                            "dd": ["dt", "dd"]}
+
             if self.tree.elementInScope("p", variant="button"):
                 self.parser.phase.processEndTag(
                     impliedTagToken("p", "EndTag"))
+            self.parser.framesetOK = False
 
             self.tree.insertElement(token)
+            stopNames = stopNamesMap[token["name"]]
 
         def startTagPlaintext(self, token):
             if self.tree.elementInScope("p", variant="button"):
