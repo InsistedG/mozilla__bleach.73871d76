@@ -2487,16 +2487,6 @@ def getPhases(debug):
             if (token["name"] in self.breakoutElements or
                 (token["name"] == "font" and
                  set(token["data"].keys()) & {"color", "face", "size"})):
-                self.parser.parseError("unexpected-html-element-in-foreign-content",
-                                       {"name": token["name"]})
-                while (self.tree.openElements[-1].namespace !=
-                       self.tree.defaultNamespace and
-                       not self.parser.isHTMLIntegrationPoint(self.tree.openElements[-1]) and
-                       not self.parser.isMathMLTextIntegrationPoint(self.tree.openElements[-1])):
-                    self.tree.openElements.pop()
-                return token
-
-            else:
                 if currentNode.namespace == namespaces["mathml"]:
                     self.parser.adjustMathMLAttributes(token)
                 elif currentNode.namespace == namespaces["svg"]:
@@ -2508,6 +2498,15 @@ def getPhases(debug):
                 if token["selfClosing"]:
                     self.tree.openElements.pop()
                     token["selfClosingAcknowledged"] = True
+            else:
+                self.parser.parseError("unexpected-html-element-in-foreign-content",
+                                       {"name": token["name"]})
+                while (self.tree.openElements[-1].namespace !=
+                       self.tree.defaultNamespace and
+                       not self.parser.isHTMLIntegrationPoint(self.tree.openElements[-1]) and
+                       not self.parser.isMathMLTextIntegrationPoint(self.tree.openElements[-1])):
+                    self.tree.openElements.pop()
+                return token
 
         def processEndTag(self, token):
             nodeIndex = len(self.tree.openElements) - 1
