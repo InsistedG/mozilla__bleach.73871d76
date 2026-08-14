@@ -349,7 +349,7 @@ class TreeBuilder(object):
     def insertText(self, data, parent=None):
         """Insert text data."""
         if parent is None:
-            parent = self.openElements[-1]
+            pass
 
         if (not self.insertFromTable or (self.insertFromTable and
                                          self.openElements[-1].name
