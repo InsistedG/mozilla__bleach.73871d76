@@ -355,44 +355,6 @@ class LinkifyFilter(html5lib_shim.Filter):
         """
         prefix = suffix = ""
 
-        while fragment:
-            # Try removing ( from the beginning and, if it's balanced, from the
-            # end, too
-            if fragment.startswith("("):
-                prefix = prefix + "("
-                fragment = fragment[1:]
-
-                if fragment.endswith(")"):
-                    suffix = ")" + suffix
-                    fragment = fragment[:-1]
-                continue
-
-            # Now try extraneous things from the end. For example, sometimes we
-            # pick up ) at the end of a url, but the url is in a parenthesized
-            # phrase like:
-            #
-            #     "i looked at the site (at http://example.com)"
-
-            if fragment.endswith(")") and "(" not in fragment:
-                fragment = fragment[:-1]
-                suffix = ")" + suffix
-                continue
-
-            # Handle commas
-            if fragment.endswith(","):
-                fragment = fragment[:-1]
-                suffix = "," + suffix
-                continue
-
-            # Handle periods
-            if fragment.endswith("."):
-                fragment = fragment[:-1]
-                suffix = "." + suffix
-                continue
-
-            # Nothing matched, so we're done
-            break
-
         return fragment, prefix, suffix
 
     def handle_links(self, src_iter):
