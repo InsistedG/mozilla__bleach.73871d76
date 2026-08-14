@@ -2284,7 +2284,7 @@ def getPhases(debug):
         ])
         endTagHandler.default = endTagOther
 
-    class InSelectPhase(Phase):
+    class InSelectPhase():
         __slots__ = tuple()
 
         # http://www.whatwg.org/specs/web-apps/current-work/#in-select
